@@ -37,7 +37,8 @@ services:
 
   ofelia:
     image: mcuadros/ofelia:latest
-    command: daemon --docker
+    # --docker sees every container on the host: without the filter it runs other stacks' jobs too
+    command: daemon --docker --docker-filter "label=com.docker.compose.project=${COMPOSE_PROJECT_NAME}"
     restart: unless-stopped
     environment:
       # The host's zone, from TIMEZONE in .env (the container's TZ).
