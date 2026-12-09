@@ -37,6 +37,16 @@ plugins/local/myplugin/
 
 No rebuild needed — `entrypoint.sh` copies them in on startup.
 
+## Upgrading Moodle
+
+Raise `MOODLE_VERSION` in `.env` one release at a time, then `docker compose pull && docker compose up -d`. The entrypoint runs the DB upgrade on start. Only the release in the Dockerfile gets rebuilt; older tags stay frozen.
+
+Before the switch:
+
+- Check `docker exec mariadb mariadb --version` against the new release's minimum (5.3: MariaDB 11.4). A floating `mariadb:11` tag pulled long ago can still be older; `docker compose pull` it and run `mariadb-upgrade` first.
+- Dump the database and copy `moodledata`. The upgrade is one-way: going back means restoring both.
+- Check that plugins in `plugins/` support the new release, or the upgrade stops and the site stays at "upgrade required".
+
 ## Reverse proxy (Traefik)
 
 To put Moodle behind Traefik with automatic TLS, create a `compose.override.yaml` (gitignored):
@@ -64,7 +74,7 @@ Replace `moodle.example.com` with your domain. Set `MOODLE_SSL_PROXY=true` and `
 
 ## Database setup
 
-This stack expects a MariaDB container on the `database_net` Docker network. Moodle 5.3 requires MariaDB 11.4 or newer (`mariadb:11` currently pulls 11.8 LTS). Minimal example — **not production-ready** (no backups, no tuning, no healthchecks):
+This stack expects a MariaDB container on the `database_net` Docker network. Moodle 5.3 requires MariaDB 11.4 or newer. Minimal example — **not production-ready** (no backups, no tuning, no healthchecks):
 
 ```bash
 docker network create database_net

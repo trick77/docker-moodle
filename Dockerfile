@@ -1,6 +1,6 @@
 # Stage 1: Clone Moodle source
 # After cloning, assert that the code Moodle actually ships on this branch matches
-# MOODLE_VERSION — Moodle's own public/version.php $branch (e.g. '502') must equal the
+# MOODLE_VERSION — Moodle's own public/version.php $branch (e.g. '503') must equal the
 # number in MOODLE_VERSION. Since the image tags are derived from the same
 # MOODLE_VERSION, this guarantees the published tag reflects the incorporated version.
 # A mismatch (typo'd or mislabeled branch) fails the build.
