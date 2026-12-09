@@ -10,7 +10,7 @@ services:
     build:
       context: .
       args:
-        MOODLE_VERSION: ${MOODLE_VERSION:-MOODLE_502_STABLE}
+        MOODLE_VERSION: ${MOODLE_VERSION:-MOODLE_503_STABLE}
     # Override the GHCR image with a local tag so dev builds stay separate from
     # the published image.
-    image: docker-moodle:${MOODLE_VERSION:-MOODLE_502_STABLE}
+    image: docker-moodle:${MOODLE_VERSION:-MOODLE_503_STABLE}
