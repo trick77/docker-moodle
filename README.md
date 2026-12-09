@@ -64,7 +64,7 @@ Replace `moodle.example.com` with your domain. Set `MOODLE_SSL_PROXY=true` and `
 
 ## Database setup
 
-This stack expects a MariaDB container on the `database_net` Docker network. Minimal example — **not production-ready** (no backups, no tuning, no healthchecks):
+This stack expects a MariaDB container on the `database_net` Docker network. Moodle 5.3 requires MariaDB 11.4 or newer (`mariadb:11` currently pulls 11.8 LTS). Minimal example — **not production-ready** (no backups, no tuning, no healthchecks):
 
 ```bash
 docker network create database_net

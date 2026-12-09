@@ -5,7 +5,7 @@
 # MOODLE_VERSION, this guarantees the published tag reflects the incorporated version.
 # A mismatch (typo'd or mislabeled branch) fails the build.
 FROM alpine/git AS moodle-src
-ARG MOODLE_VERSION=MOODLE_502_STABLE
+ARG MOODLE_VERSION=MOODLE_503_STABLE
 RUN git clone --depth=1 --branch=${MOODLE_VERSION} \
         https://github.com/moodle/moodle.git /moodle \
  && expected=$(echo "${MOODLE_VERSION}" | grep -oE '[0-9]+' | head -n1) \
